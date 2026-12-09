@@ -1,0 +1,24 @@
+# Visual Studio
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# .NET build output
+**/bin/
+**/obj/
+artifacts/
+TestResults/
+
+# Local configuration and secrets
+KS-Kunnskap/Configuration/appsettings.Local.json
+
+# IDE and tooling caches
+.idea/
+.vscode/
+*.DotSettings.user
+
+# Operating system files
+.DS_Store
+Thumbs.db

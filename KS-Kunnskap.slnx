@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/Solution Items/">
+    <File Path="README.md" />
+  </Folder>
+  <Project Path="KS-Kunnskap/KS-Kunnskap.csproj" />
+  <Project Path="Libraries/Libraries/Libraries.csproj" />
+  <Project Path="MaskinPortalen.Tests.TestApi/MaskinPortalen.Tests.TestApi.csproj" />
+  <Project Path="MaskinPortalen.Tests/MaskinPortalen.Tests.csproj" />
+  <Project Path="MaskinPortalen/MaskinPortalen.csproj" />
+  <Project Path="Security.Testing.Tests/Security.Testing.Tests.csproj" />
+  <Project Path="Security.Testing/Security.Testing.csproj" />
+</Solution>

@@ -1,0 +1,26 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <KiotaOutputPath>Kiota</KiotaOutputPath>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="FluentValidation" Version="12.2.0" />
+    <PackageReference Include="Microsoft.Extensions.Http" Version="10.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Options.ConfigurationExtensions" Version="10.0.0" />
+    <PackageReference Include="Microsoft.Kiota.Bundle" Version="2.2.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Autentication\" />
+  </ItemGroup>
+
+  <Target Name="GenerateKiotaClient" BeforeTargets="CoreCompile" Inputs="OpenAPI\openapi.json" Outputs="$(KiotaOutputPath)\KsKunnskapApiClient.cs">
+    <Exec Command="dotnet tool restore" />
+    <Exec Command="dotnet kiota generate --language CSharp --openapi &quot;$(MSBuildProjectDirectory)\OpenAPI\openapi.json&quot; --output &quot;$(MSBuildProjectDirectory)\$(KiotaOutputPath)&quot; --namespace-name Libraries.OpenAPI.Generated --class-name KsKunnskapApiClient --clean-output" />
+  </Target>
+
+</Project>
