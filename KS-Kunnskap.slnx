@@ -2,7 +2,7 @@
   <Folder Name="/Solution Items/">
     <File Path="README.md" />
   </Folder>
-  <Project Path="KS-Kunnskap/KS-Kunnskap.csproj" />
+  <Project Path="KS-Kunnskap/KS-Kunnskap-Updator-App.csproj" />
   <Project Path="Libraries/Libraries/Libraries.csproj" />
   <Project Path="MaskinPortalen.Tests.TestApi/MaskinPortalen.Tests.TestApi.csproj" />
   <Project Path="MaskinPortalen.Tests/MaskinPortalen.Tests.csproj" />

@@ -18,7 +18,7 @@
   </ItemGroup>
 
   <ItemGroup>
-	<ProjectReference Include="..\KS-Kunnskap\KS-Kunnskap.csproj" />
+	<ProjectReference Include="..\KS-Kunnskap\KS-Kunnskap-Updator-App.csproj" />
 	<ProjectReference Include="..\MaskinPortalen.Tests.TestApi\MaskinPortalen.Tests.TestApi.csproj" />
   </ItemGroup>
 
