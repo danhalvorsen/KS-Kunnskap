@@ -9,12 +9,14 @@
 	</PropertyGroup>
 
 	<ItemGroup>
+		<PackageReference Include="FluentValidation" Version="12.2.0" />
 		<PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="10.0.15" />
 
 		<PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="10.0.16" />
 	</ItemGroup>
 
 	<ItemGroup>
+		<ProjectReference Include="..\Libraries\Platform.Configuration.Options\Platform.Configuration.Options.csproj" />
 		<ProjectReference Include="..\KS-DomainModel\Platform.Organization.Domain.csproj" />
 	</ItemGroup>
 

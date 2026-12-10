@@ -1,82 +1,10 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
-using Microsoft.Extensions.DependencyInjection;
-using Microsoft.Extensions.DependencyInjection.Extensions;
+using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Options;
 using Platform.Organization.Domain;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Reflection.Emit;
-using System.Threading;
-using System.Threading.Tasks;
 using OrganizationModel = global::Platform.Organization.Domain.Organization;
 namespace Platform.DataHub;
-
-// ============================================================
-// Configuration
-// ============================================================
-
-public sealed record DataHubOptions(
-    string OrganizationClient,
-    string EmploymentCompany,
-    DataHubUserIdSource UserIdSource);
-
-public enum DataHubUserIdSource
-{
-    UserName = 1,
-    InternalId = 2
-}
-
-// ============================================================
-// Dependency Injection
-// ============================================================
-
-public static class ServiceCollectionExtensions
-{
-    public static IServiceCollection AddDataHub(
-        this IServiceCollection services,
-        string connectionString,
-        DataHubOptions options)
-    {
-        ArgumentNullException.ThrowIfNull(services);
-        ArgumentException.ThrowIfNullOrWhiteSpace(connectionString);
-        ArgumentNullException.ThrowIfNull(options);
-
-        ArgumentException.ThrowIfNullOrWhiteSpace(
-            options.OrganizationClient);
-
-        ArgumentException.ThrowIfNullOrWhiteSpace(
-            options.EmploymentCompany);
-
-        if (!Enum.IsDefined(options.UserIdSource))
-        {
-            throw new ArgumentOutOfRangeException(nameof(options));
-        }
-
-        services.AddSingleton(options);
-
-        services.TryAddSingleton<TimeProvider>(
-            TimeProvider.System);
-
-        services.AddDbContext<DataHubDbContext>(builder =>
-        {
-            builder.UseSqlServer(connectionString);
-
-            builder.UseQueryTrackingBehavior(
-                QueryTrackingBehavior.NoTracking);
-        });
-
-        services.TryAddScoped<
-            IDataHubMembershipMapper,
-            DataHubMembershipMapper>();
-
-        services.AddScoped<
-            IOrganizationReader,
-            SqlOrganizationReader>();
-
-        return services;
-    }
-}
 
 // ============================================================
 // Entity Framework DbContext
@@ -283,11 +211,14 @@ public interface IDataHubMembershipMapper
 internal sealed class DataHubMembershipMapper
     : IDataHubMembershipMapper
 {
-    private readonly DataHubOptions options;
+    private readonly DataHubUserIdSource userIdSource;
 
-    public DataHubMembershipMapper(DataHubOptions options)
+    public DataHubMembershipMapper(
+        IOptions<DataHubOrganizationOptions> options)
     {
-        this.options = options;
+        userIdSource = Enum.Parse<DataHubUserIdSource>(
+            options.Value.UserIdSource,
+            ignoreCase: true);
     }
 
     public DepartmentEmployee Map(
@@ -295,7 +226,7 @@ internal sealed class DataHubMembershipMapper
     {
         ArgumentNullException.ThrowIfNull(employment);
 
-        var sourceId = options.UserIdSource switch
+        var sourceId = userIdSource switch
         {
             DataHubUserIdSource.UserName =>
                 employment.UserName,
@@ -337,18 +268,21 @@ internal sealed class SqlOrganizationReader
     : IOrganizationReader
 {
     private readonly DataHubDbContext context;
-    private readonly DataHubOptions options;
+    private readonly ILogger<SqlOrganizationReader> logger;
+    private readonly DataHubOrganizationOptions options;
     private readonly IDataHubMembershipMapper membershipMapper;
     private readonly TimeProvider timeProvider;
 
     public SqlOrganizationReader(
         DataHubDbContext context,
-        DataHubOptions options,
+        ILogger<SqlOrganizationReader> logger,
+        IOptions<DataHubOrganizationOptions> options,
         IDataHubMembershipMapper membershipMapper,
         TimeProvider timeProvider)
     {
         this.context = context;
-        this.options = options;
+        this.logger = logger;
+        this.options = options.Value;
         this.membershipMapper = membershipMapper;
         this.timeProvider = timeProvider;
     }
@@ -358,11 +292,21 @@ internal sealed class SqlOrganizationReader
     {
         var asOf = timeProvider.GetUtcNow();
 
+        logger.LogInformation(
+            "Reading DataHub organization for client {OrganizationClient} and company {EmploymentCompany} as of {AsOf}.",
+            options.OrganizationClient,
+            options.EmploymentCompany,
+            asOf);
+
         var departments = await context.Departments
             .AsNoTracking()
             .Where(x =>
                 x.Client == options.OrganizationClient)
             .ToListAsync(cancellationToken);
+
+        logger.LogInformation(
+            "Read {DepartmentCount} departments from DataHub.",
+            departments.Count);
 
         var employments = await context.Employments
             .AsNoTracking()
@@ -376,11 +320,20 @@ internal sealed class SqlOrganizationReader
                 x.ValidTo >= asOf)
             .ToListAsync(cancellationToken);
 
-        return OrganizationMapper.Map(
+        logger.LogInformation(
+            "Read {EmploymentCount} active employments from DataHub.",
+            employments.Count);
+
+        var organization = OrganizationMapper.Map(
             departments,
             employments,
             membershipMapper,
             cancellationToken);
+
+        logger.LogInformation(
+            "Completed DataHub organization mapping.");
+
+        return organization;
     }
 }
 

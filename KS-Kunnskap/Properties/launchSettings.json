@@ -2,7 +2,6 @@
   "profiles": {
     "Development": {
       "commandName": "Project",
-      "commandLineArgs": "--datahub-only",
       "environmentVariables": {
         "DOTNET_ENVIRONMENT": "Development"
       }

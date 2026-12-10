@@ -372,8 +372,6 @@ The payload must comply with the KS Kunnskap OpenAPI contract.
 
 **Warning:** Full synchronization and deletion operations modify external organizational data. The supplied empty `structure-sync.json` file is a placeholder and must not be treated as a safe production synchronization payload.
 
-The current application does not implement a dry-run mechanism or an explicit confirmation step.
-
 ## Building the application
 
 From the repository root:
@@ -504,7 +502,6 @@ Potential extensions include:
 
 - Position synchronization tasks.
 - Strategy-based synchronization operation dispatch.
-- Dry-run and synchronization simulation.
 - Canonical Data Model mapping.
 - Input payload schema validation.
 - Synchronization result classification.
