@@ -1,15 +1,15 @@
-﻿using AwesomeAssertions;
+using AwesomeAssertions;
 using KS_Kunnskap.Composition;
 using KS_Kunnskap.Configuration;
 using KS_Kunnskap.Tasks;
-using Libraries.OpenAPI;
+using Platform.Integrations.KsKunnskap;
 using MaskinPortalen.Tests.Api;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Options;
-using MaskinPortalen.Authentication;
-using MaskinPortalen.Authorization;
+using Platform.Security.Maskinporten;
+using Platform.Security.KsFiks;
 using MaskinPortalen.Tests.Composition;
 using System.Net;
 using System.Text.Json;
@@ -130,7 +130,7 @@ public sealed class MaskinportenIntegrationTests(KsApiFixture fixture) : IClassF
     }
 
     [Fact]
-    public async Task MixedProductionAndTestEndpointsAreRejected()
+    public void MixedProductionAndTestEndpointsAreRejected()
     {
         var configuration = new ConfigurationBuilder()
             .AddConfiguration(CreateConfiguration(TestKsData.EnvironmentTest, true))
@@ -139,9 +139,9 @@ public sealed class MaskinportenIntegrationTests(KsApiFixture fixture) : IClassF
                 [$"{KsEnvironmentOptions.SectionName}:{nameof(KsEnvironmentOptions.Api)}"] = KsServiceEnvironment.Production.Api.AbsoluteUri
             })
             .Build();
-        Func<Task> start = () => TestHost.StartApplicationAsync(configuration);
-        (await start.Should().ThrowAsync<OptionsValidationException>())
-            .Which.Failures.Should().Contain("KS API, Fiks forvaltning and Maskinporten must belong to the same environment.");
+
+        KsKunnskapConfigurationPreflight.Validate(configuration)
+            .Should().Contain("KS API, Fiks forvaltning and Maskinporten must belong to the same environment.");
     }
 
     private static IConfiguration CreateConfiguration(string environment, bool useStaticToken = false)
@@ -155,7 +155,8 @@ public sealed class MaskinportenIntegrationTests(KsApiFixture fixture) : IClassF
                 [$"{MaskinportenOptions.SectionName}:{nameof(MaskinportenOptions.UseStaticToken)}"] = useStaticToken.ToString(),
                 [$"{MaskinportenOptions.SectionName}:{nameof(MaskinportenOptions.StaticAccessToken)}"] = useStaticToken ? TestKsData.Token : null,
                 [$"{FiksIntegrationOptions.SectionName}:{nameof(FiksIntegrationOptions.IntegrationId)}"] = TestKsData.IntegrationId,
-                [$"{FiksIntegrationOptions.SectionName}:{nameof(FiksIntegrationOptions.IntegrationPassword)}"] = TestKsData.IntegrationPassword
+                [$"{FiksIntegrationOptions.SectionName}:{nameof(FiksIntegrationOptions.IntegrationPassword)}"] = TestKsData.IntegrationPassword,
+                [$"{StructureSyncOptions.SectionName}:{nameof(StructureSyncOptions.FiksOrgId)}"] = TestKsData.OrganizationId
             })
             .Build();
     }

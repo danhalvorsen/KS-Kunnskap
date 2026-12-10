@@ -1,7 +1,9 @@
-﻿using AwesomeAssertions;
+using Platform.Security.KsFiks;
+using AwesomeAssertions;
 using KS_Kunnskap.Composition;
 using KS_Kunnskap.Configuration;
-using Libraries.OpenAPI;
+using Platform.Integrations.KsKunnskap;
+using Platform.Configuration.Options;
 using MaskinPortalen.Tests.Composition;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Hosting;
@@ -129,6 +131,25 @@ public sealed class OptionsValidationTests
         failures.Should().NotContain(failure => failure.Contains(malformedValue, StringComparison.Ordinal));
     }
 
+    [Fact]
+    public void SharedConfigurationValidationUsesLibraryValidator()
+    {
+        var configuration = new ConfigurationBuilder().AddInMemoryCollection(
+            new Dictionary<string, string?>
+            {
+                ["FiksIntegration:IntegrationId"] = "synthetic-id"
+            })
+            .Build();
+
+        var failures = OptionsConfigurationValidation.Validate<
+            Platform.Security.KsFiks.FiksIntegrationOptions,
+            Platform.Security.KsFiks.FiksIntegrationOptionsValidator>(
+            configuration.GetSection("FiksIntegration"));
+
+        failures.Should().ContainSingle()
+            .Which.Should().Be("IntegrationPassword: Fiks integration password is required.");
+    }
+
     private static IConfiguration CreateConfiguration(Dictionary<string, string?> overrides)
     {
         return new ConfigurationBuilder()
@@ -209,29 +230,29 @@ public sealed class OptionsValidationTests
     [Fact]
     public void MaskinportenValidatorChecksOnlyCredentialsForSelectedMode()
     {
-        var validator = new MaskinPortalen.Authentication.MaskinportenOptionsValidator();
+        var validator = new Platform.Security.Maskinporten.MaskinportenOptionsValidator();
 
-        validator.Validate(new MaskinPortalen.Authentication.MaskinportenOptions
+        validator.Validate(new Platform.Security.Maskinporten.MaskinportenOptions
         {
             UseStaticToken = true,
             StaticAccessToken = "synthetic-token"
         }).IsValid.Should().BeTrue();
 
-        var missingStatic = validator.Validate(new MaskinPortalen.Authentication.MaskinportenOptions
+        var missingStatic = validator.Validate(new Platform.Security.Maskinporten.MaskinportenOptions
         {
             UseStaticToken = true
         });
         missingStatic.Errors.Select(error => error.PropertyName)
             .Should().ContainSingle().Which.Should().Be("StaticAccessToken");
 
-        validator.Validate(new MaskinPortalen.Authentication.MaskinportenOptions
+        validator.Validate(new Platform.Security.Maskinporten.MaskinportenOptions
         {
             Issuer = "synthetic-issuer",
             CertificatePath = "synthetic.pfx",
             CertificatePassword = "synthetic-password"
         }).IsValid.Should().BeTrue();
 
-        var missingCertificate = validator.Validate(new MaskinPortalen.Authentication.MaskinportenOptions());
+        var missingCertificate = validator.Validate(new Platform.Security.Maskinporten.MaskinportenOptions());
         missingCertificate.Errors.Select(error => error.PropertyName)
             .Should().Contain(new[] { "Issuer", "CertificatePath", "CertificatePassword" });
     }
@@ -239,14 +260,14 @@ public sealed class OptionsValidationTests
     [Fact]
     public void FiksIntegrationValidatorChecksBothCredentials()
     {
-        var validator = new MaskinPortalen.Authorization.FiksIntegrationOptionsValidator();
-        validator.Validate(new MaskinPortalen.Authorization.FiksIntegrationOptions
+        var validator = new Platform.Security.KsFiks.FiksIntegrationOptionsValidator();
+        validator.Validate(new Platform.Security.KsFiks.FiksIntegrationOptions
         {
             IntegrationId = "synthetic-id",
             IntegrationPassword = "synthetic-password"
         }).IsValid.Should().BeTrue();
 
-        var invalid = validator.Validate(new MaskinPortalen.Authorization.FiksIntegrationOptions());
+        var invalid = validator.Validate(new Platform.Security.KsFiks.FiksIntegrationOptions());
         invalid.Errors.Select(error => error.PropertyName)
             .Should().Contain(new[] { "IntegrationId", "IntegrationPassword" });
     }

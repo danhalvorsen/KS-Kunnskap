@@ -1,3 +1,4 @@
+using MaskinPortalen.Tests.TestApi;
 using MaskinPortalen.Tests.TestApi.Departments;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
@@ -6,7 +7,7 @@ using Microsoft.Extensions.DependencyInjection.Extensions;
 
 namespace MaskinPortalen.Tests.Api;
 
-public sealed class KsApiFixture : WebApplicationFactory<Program>
+public sealed class KsApiFixture : WebApplicationFactory<TestApiAssemblyMarker>
 {
     public KsRequestCapture Capture { get; } = new();
 

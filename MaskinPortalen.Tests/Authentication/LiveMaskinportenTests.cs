@@ -1,7 +1,8 @@
+using Platform.Security.KsFiks;
 using AwesomeAssertions;
 using KS_Kunnskap.Composition;
 using KS_Kunnskap.Configuration;
-using Libraries.OpenAPI;
+using Platform.Integrations.KsKunnskap;
 using MaskinPortalen.Tests.Composition;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;

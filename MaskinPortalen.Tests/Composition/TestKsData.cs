@@ -6,7 +6,8 @@ internal static class TestKsData
     public const string JsonMediaType = "application/json";
     public const string EmptyDepartments = "{\"avdelinger\":[]}";
     public const string DepartmentProperty = "avdelinger";
-    public const string Token = "test-token";
+    // Synthetic JWT; not signed and never sent to an external endpoint.
+    public const string Token = "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJodHRwczovL3Rlc3QubWFza2lucG9ydGVuLm5vLyIsInNjb3BlIjoia3M6ZmlrcyIsImV4cCI6NDEwMjQ0NDgwMH0.c3ludGhldGlj";
     public const string IntegrationId = "test-integration";
     public const string IntegrationPassword = "test-password";
     public const string BearerToken = "Bearer " + Token;

@@ -1,9 +1,12 @@
+using Platform.Security.KsFiks;
+using Platform.Security.Maskinporten.Ks;
+using Platform.Security.Maskinporten.Abstractions;
 using KS_Kunnskap.Configuration;
 using KS_Kunnskap.Tasks;
-using Libraries.OpenAPI;
+using Platform.Integrations.KsKunnskap;
 using Libraries.OpenAPI.Generated.Models;
-using Libraries.Options;
-using MaskinPortalen.Authentication;
+using Platform.Configuration.Options;
+using Platform.Security.Maskinporten;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
@@ -19,20 +22,16 @@ public static class ServiceCollectionExtensions
         ArgumentNullException.ThrowIfNull(services);
         ArgumentNullException.ThrowIfNull(configuration);
 
-        services
-            .AddOptions<KsEnvironmentOptions>()
-            .Bind(configuration.GetSection(KsEnvironmentOptions.SectionName))
-            .ValidateOnStart();
-        services.AddFluentOptionsValidation<KsEnvironmentOptions, KsEnvironmentOptionsValidator>();
+        services.AddValidatedOptions<KsEnvironmentOptions, KsEnvironmentOptionsValidator>(
+            configuration.GetSection(KsEnvironmentOptions.SectionName));
 
-        services
-            .AddOptions<StructureSyncOptions>()
-            .Bind(configuration.GetSection(StructureSyncOptions.SectionName))
-            .ValidateOnStart();
-        services.AddFluentOptionsValidation<StructureSyncOptions, StructureSyncOptionsValidator>();
+        services.AddValidatedOptions<StructureSyncOptions, StructureSyncOptionsValidator>(
+            configuration.GetSection(StructureSyncOptions.SectionName));
 
         services.AddSingleton<IMaskinportenEnvironment, KsMaskinportenEnvironment>();
-        services.AddMaskinportenServices(configuration);
+        services.AddMaskinporten(configuration);
+        services.AddKsMaskinportenAdapter();
+        services.AddKsFiks(configuration);
         services.AddKsKunnskapApiClient(configuration);
         services
             .AddOptions<KsKunnskapApiOptions>()

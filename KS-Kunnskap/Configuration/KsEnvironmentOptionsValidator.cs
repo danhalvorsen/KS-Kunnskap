@@ -1,5 +1,6 @@
+using Platform.Security.KsFiks;
 using FluentValidation;
-using Libraries.OpenAPI;
+using Platform.Integrations.KsKunnskap;
 
 namespace KS_Kunnskap.Configuration;
 

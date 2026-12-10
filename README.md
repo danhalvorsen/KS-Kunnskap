@@ -5,15 +5,17 @@
 ## Configure and run
 
 Add the required credentials and organization UUID to the Git-ignored
-`KS-Kunnskap/Configuration/appsettings.Local.json`, then run:
+`KS-Kunnskap/Configuration/appsettings.Local.json`.
 
-```powershell
-.\Run-KsKunnskap.ps1 -Environment Production
+In Visual Studio, set `KS-Kunnskap` as the startup project, select the
+`Development`, `Test`, or `Production` launch profile, and start the project.
+The profiles are defined in `KS-Kunnskap/Properties/launchSettings.json`.
+
+From the .NET CLI, select the same JSON launch profile explicitly:
+
+```text
+dotnet run --project KS-Kunnskap/KS-Kunnskap.csproj --launch-profile Production
 ```
-
-The script verifies the local JSON and .NET 10 SDK, sets `DOTNET_ENVIRONMENT`
-for the child process, and returns the application's exit code. Use `-NoBuild`
-after a successful build when no source files have changed.
 
 ## TODO tomorrow
 
@@ -22,7 +24,7 @@ after a successful build when no source files have changed.
 - [ ] Obtain the actual Production Fiks organization UUID.
 - [ ] Add the values to the Git-ignored `KS-Kunnskap/Configuration/appsettings.Local.json`.
 - [ ] Replace the synthetic organization UUID with the actual Production UUID.
-- [ ] Run `.\Run-KsKunnskap.ps1 -Environment Production`.
+- [ ] Select the `Production` JSON launch profile and start `KS-Kunnskap`.
 - [ ] Confirm configuration preflight succeeds.
 - [ ] Run a department synchronization with an approved Production payload.
 - [ ] Verify the response and application exit code without logging credentials or tokens.

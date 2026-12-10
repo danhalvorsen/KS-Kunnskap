@@ -1,5 +1,6 @@
-﻿using Microsoft.Extensions.Options;
-using MaskinPortalen.Authentication;
+using Platform.Security.Maskinporten.Abstractions;
+using Microsoft.Extensions.Options;
+using Platform.Security.Maskinporten;
 
 namespace KS_Kunnskap.Configuration;
 

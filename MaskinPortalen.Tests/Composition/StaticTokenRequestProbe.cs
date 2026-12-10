@@ -1,5 +1,5 @@
 using AwesomeAssertions;
-using Libraries.OpenAPI;
+using Platform.Integrations.KsKunnskap;
 using System.Net;
 
 namespace MaskinPortalen.Tests.Composition;

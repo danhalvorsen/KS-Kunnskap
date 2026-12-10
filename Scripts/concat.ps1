@@ -41,7 +41,23 @@ $includedFileNames = @(
 $excludedFileNames = @(
 	'pnpm-lock.yaml', 'package-lock.json', 'yarn.lock', 'bun.lock', 'bun.lockb'
 )
+$excludedDirectories = @(
+    'artifacts'
+    'bin'
+    'obj'
+    '.git'
+    '.vs'
+    'node_modules'
+    'TestResults'
+)
 
+$files = $files | Where-Object {
+    $segments = $_.FullName -split '[\\/]'
+
+    -not ($segments | Where-Object {
+        $_ -in $excludedDirectories
+    })
+}
 $directories = New-Object 'System.Collections.Generic.Stack[string]'
 $directories.Push($repoRoot)
 $files = New-Object 'System.Collections.Generic.List[System.IO.FileInfo]'

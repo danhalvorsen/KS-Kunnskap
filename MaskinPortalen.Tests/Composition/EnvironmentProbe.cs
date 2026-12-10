@@ -1,6 +1,6 @@
 using KS_Kunnskap.Configuration;
-using Libraries.OpenAPI;
-using MaskinPortalen.Authentication;
+using Platform.Integrations.KsKunnskap;
+using Platform.Security.Maskinporten;
 using Microsoft.Extensions.Options;
 
 namespace MaskinPortalen.Tests.Composition;
