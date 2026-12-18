@@ -2,7 +2,6 @@ using Platform.Security.KsFiks;
 using Platform.Security.Maskinporten.Ks;
 using Platform.Security.Maskinporten.Abstractions;
 using KS_Kunnskap.Configuration;
-using KS_Kunnskap.Organization;
 using KS_Kunnskap.Tasks;
 using Platform.Integrations.KsKunnskap;
 using Libraries.OpenAPI.Generated.Models;
@@ -28,7 +27,7 @@ public static class ServiceCollectionExtensions
         services.AddDataHub(configuration);
         services.AddDataHubOrganizationReader(configuration);
         //services.AddKsKunnskapServices(configuration);
-        //services.AddKsKunnskapTaskRunner();
+        services.AddKsKunnskapTaskRunner();
 
         return services;
     }
@@ -67,11 +66,8 @@ public static class ServiceCollectionExtensions
     {
         ArgumentNullException.ThrowIfNull(services);
 
-        services.TryAddSingleton<IOrganizationWriter, ConsoleOrganizationWriter>();
         services.TryAddEnumerable(
-            ServiceDescriptor.Scoped<IApplicationTask, OrganizationReadTask>());
-        services.TryAddEnumerable(
-            ServiceDescriptor.Scoped<IApplicationTask, StructureSyncApplicationTask>());
+            ServiceDescriptor.Scoped<IApplicationTask, DataFetcher>());
         services.AddHostedService<ApplicationTaskHostedService>();
         return services;
     }
