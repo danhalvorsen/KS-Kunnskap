@@ -6,6 +6,7 @@ using KS_Kunnskap.Tasks;
 using Platform.Integrations.KsKunnskap;
 using Libraries.OpenAPI.Generated.Models;
 using Platform.Configuration.Options;
+using Platform.DPH_ORG.Composition;
 using Platform.Security.Maskinporten;
 using Platform.DataHub;
 using Microsoft.Extensions.Configuration;
@@ -26,6 +27,7 @@ public static class ServiceCollectionExtensions
 
         services.AddDataHub(configuration);
         services.AddDataHubOrganizationReader(configuration);
+        services.AddDphOrgDbContext(configuration);
         //services.AddKsKunnskapServices(configuration);
         services.AddKsKunnskapTaskRunner();
 

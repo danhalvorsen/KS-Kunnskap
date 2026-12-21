@@ -2,6 +2,7 @@
   <Folder Name="/Libraries/">
     <Project Path="KS-DomainModel/Platform.Organization.Domain.csproj" Id="50e36ad6-0934-4ede-9fa4-44528151dbe3" />
     <Project Path="Libraries/Platform.Configuration.Options/Platform.Configuration.Options.csproj" />
+    <Project Path="Libraries/Platform.DPH_ORG/Platform.DPH_ORG.csproj" Id="6746b893-fed3-4929-9c6f-1df4e48efd4c" />
     <Project Path="Libraries/Platform.Integrations.KsKunnskap/Platform.Integrations.KsKunnskap.csproj" />
     <Project Path="Libraries/Platform.Security.KsFiks/Platform.Security.KsFiks.csproj" />
     <Project Path="Libraries/Platform.Security.Maskinporten.Abstractions/Platform.Security.Maskinporten.Abstractions.csproj" />
