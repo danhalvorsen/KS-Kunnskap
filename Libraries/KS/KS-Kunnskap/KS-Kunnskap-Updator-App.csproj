@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<OutputType>Exe</OutputType>
+		<TargetFramework>net10.0</TargetFramework>
+		<RootNamespace>KS_Kunnskap</RootNamespace>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<Nullable>enable</Nullable>
+	</PropertyGroup>
+	<ItemGroup>
+		<PackageReference Include="Microsoft.Extensions.Hosting" Version="10.0.0" />
+	</ItemGroup>
+	<ItemGroup></ItemGroup>
+	<ItemGroup>
+		<None Update="Configuration\appsettings*.json" Link="%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+		<None Update="Tasks\structure-sync.json" Link="structure-sync.json" CopyToOutputDirectory="PreserveNewest" />
+	</ItemGroup>
+	<ItemGroup>
+		<ProjectReference Include="../../Platform.Configuration.Options/Platform.Configuration.Options.csproj" />
+		<ProjectReference Include="../Platform.Integrations.KsKunnskap/Platform.Integrations.KsKunnskap.csproj" />
+		<ProjectReference Include="../Platform.Security.KsFiks/Platform.Security.KsFiks.csproj" />
+		<ProjectReference Include="../../MaskinPorten/Platform.Security.Maskinporten/Platform.Security.Maskinporten.csproj" />
+		<ProjectReference Include="../../MaskinPorten/Platform.Security.Maskinporten.Abstractions/Platform.Security.Maskinporten.Abstractions.csproj" />
+		<ProjectReference Include="../../Common/Platform.Security.Maskinporten.Ks/Platform.Security.Maskinporten.Ks.csproj" />
+	</ItemGroup>
+	<ItemGroup>
+		<ProjectReference Include="..\KS-DomainModel\Platform.Organization.Domain.csproj" />
+		<ProjectReference Include="..\..\Platform.DPH_ORG\Platform.DPH_ORG.csproj" />
+	</ItemGroup>
+</Project>

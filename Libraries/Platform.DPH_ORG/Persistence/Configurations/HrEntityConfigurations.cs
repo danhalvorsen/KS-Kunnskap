@@ -1,12 +1,13 @@
+using KS_DomainModel.DphOrg;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
-using Platform.DPH_ORG.Entities;
+using OrganizationEntity = KS_DomainModel.DphOrg.Organization;
 
 namespace Platform.DPH_ORG.Persistence.Configurations;
 
-internal sealed class OrganizationConfiguration : IEntityTypeConfiguration<Organization>
+internal sealed class OrganizationConfiguration : IEntityTypeConfiguration<OrganizationEntity>
 {
-    public void Configure(EntityTypeBuilder<Organization> builder)
+    public void Configure(EntityTypeBuilder<OrganizationEntity> builder)
     {
         builder.ToTable("Organization", "hr", t =>
             t.HasCheckConstraint("CK_Organization_Code", "LEN(TRIM(OrganizationCode)) > 0"));

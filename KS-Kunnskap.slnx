@@ -1,15 +1,23 @@
 <Solution>
   <Folder Name="/Libraries/">
-    <Project Path="KS-DomainModel/Platform.Organization.Domain.csproj" Id="50e36ad6-0934-4ede-9fa4-44528151dbe3" />
     <Project Path="Libraries/Platform.Configuration.Options/Platform.Configuration.Options.csproj" />
     <Project Path="Libraries/Platform.DPH_ORG/Platform.DPH_ORG.csproj" Id="6746b893-fed3-4929-9c6f-1df4e48efd4c" />
-    <Project Path="Libraries/Platform.Integrations.KsKunnskap/Platform.Integrations.KsKunnskap.csproj" />
-    <Project Path="Libraries/Platform.Security.KsFiks/Platform.Security.KsFiks.csproj" />
-    <Project Path="Libraries/Platform.Security.Maskinporten.Abstractions/Platform.Security.Maskinporten.Abstractions.csproj" />
-    <Project Path="Libraries/Platform.Security.Maskinporten.Ks/Platform.Security.Maskinporten.Ks.csproj" />
-    <Project Path="Libraries/Platform.Security.Maskinporten/Platform.Security.Maskinporten.csproj" />
-    <Project Path="Platform.DataHub/Platform.DataHub.csproj" Id="e2125c84-e9e5-40c8-8d77-5fea9461772a" />
   </Folder>
+  <Folder Name="/Libraries/KS/">
+    <Project Path="Libraries/KS/KS-DomainModel/Platform.Organization.Domain.csproj" Id="50e36ad6-0934-4ede-9fa4-44528151dbe3" />
+    <Project Path="Libraries/KS/Platform.Integrations.KsKunnskap/Platform.Integrations.KsKunnskap.csproj" />
+    <Project Path="Libraries/KS/Platform.Security.KsFiks/Platform.Security.KsFiks.csproj" />
+  </Folder>
+  <Folder Name="/Libraries/MaskinPorten/">
+    <Project Path="Libraries/Common/Platform.Security.Maskinporten.Ks/Platform.Security.Maskinporten.Ks.csproj" />
+    <Project Path="Libraries/MaskinPorten/Platform.Security.Maskinporten.Abstractions/Platform.Security.Maskinporten.Abstractions.csproj" />
+    <Project Path="Libraries/MaskinPorten/Platform.Security.Maskinporten/Platform.Security.Maskinporten.csproj" />
+  </Folder>
+  <Folder Name="/Libraries/Platform.Integrations/">
+    <Project Path="Libraries/Platform.Integrations/Platform.Integrations.Entity.Mappings.Tests/Platform.Integrations.Entity.Mappings.Tests.csproj" />
+    <Project Path="Libraries/Platform.Integrations/Platform.Integrations.Entity.Mappings/Platform.Integrations.Entity.Mappings.csproj" />
+  </Folder>
+  <Folder Name="/Libraries/Reusaable/" />
   <Folder Name="/Solution Items/">
     <File Path="README.md" />
   </Folder>
@@ -18,9 +26,10 @@
   <Project Path="../dapr/platform/Libraries/Maskinporten.Domain/Maskinporten.Domain.csproj" />
   <Project Path="../dapr/platform/Libraries/Maskinporten.Tests/Maskinporten.Tests.csproj" />
   <Project Path="../dapr/platform/Libraries/Platform.Design.Pattern/Platform.Design.Pattern.csproj" />
-  <Project Path="KS-Kunnskap/KS-Kunnskap-Updator-App.csproj" />
-  <Project Path="MaskinPortalen.Tests.TestApi/MaskinPortalen.Tests.TestApi.csproj" />
-  <Project Path="MaskinPortalen.Tests/MaskinPortalen.Tests.csproj" />
-  <Project Path="Security.Testing.Tests/Security.Testing.Tests.csproj" />
-  <Project Path="Security.Testing/Security.Testing.csproj" />
+  <Project Path="Libraries/Common/Security.Testing.Tests/Security.Testing.Tests.csproj" />
+  <Project Path="Libraries/Common/Security.Testing/Security.Testing.csproj" />
+  <Project Path="Libraries/KS/KS-Kunnskap/KS-Kunnskap-Updator-App.csproj" />
+  <Project Path="Libraries/MaskinPorten/MaskinPortalen.Tests.TestApi/MaskinPortalen.Tests.TestApi.csproj" />
+  <Project Path="Libraries/MaskinPorten/MaskinPortalen.Tests/MaskinPortalen.Tests.csproj" />
+  <Project Path="Libraries/Platform.DPH_ORG.Tests/Platform.DPH_ORG.Tests.csproj" />
 </Solution>

@@ -1,5 +1,6 @@
+using KS_DomainModel.DphOrg;
 using Microsoft.EntityFrameworkCore;
-using Platform.DPH_ORG.Entities;
+using OrganizationEntity = KS_DomainModel.DphOrg.Organization;
 
 namespace Platform.DPH_ORG.Persistence;
 
@@ -12,7 +13,7 @@ public sealed class DphOrgDbContext : DbContext
         ChangeTracker.AutoDetectChangesEnabled = false;
     }
 
-    public DbSet<Organization> Organizations => Set<Organization>();
+    public DbSet<OrganizationEntity> Organizations => Set<OrganizationEntity>();
     public DbSet<Department> Departments => Set<Department>();
     public DbSet<Employee> Employees => Set<Employee>();
     public DbSet<EmploymentType> EmploymentTypes => Set<EmploymentType>();

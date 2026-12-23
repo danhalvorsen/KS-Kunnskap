@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+	<TargetFramework>net10.0</TargetFramework>
+	<ImplicitUsings>enable</ImplicitUsings>
+	<Nullable>enable</Nullable>
+	<LangVersion>14.0</LangVersion>
+	<IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+	<ProjectReference Include="../../Platform.DPH_ORG/Platform.DPH_ORG.csproj" />
+	<ProjectReference Include="../../KS/Platform.Integrations.KsKunnskap/Platform.Integrations.KsKunnskap.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+	<PackageReference Include="FluentValidation" Version="12.2.0" />
+	<PackageReference Include="FluentValidation.DependencyInjectionExtensions" Version="12.1.0" />
+	<PackageReference Include="Mapster" Version="7.4.0" />
+	<PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="10.0.16" />
+  </ItemGroup>
+
+</Project>

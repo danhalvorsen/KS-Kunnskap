@@ -16,7 +16,12 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\KS\KS-DomainModel\Platform.Organization.Domain.csproj" />
     <ProjectReference Include="..\Platform.Configuration.Options\Platform.Configuration.Options.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Entities\" />
   </ItemGroup>
 
 </Project>
