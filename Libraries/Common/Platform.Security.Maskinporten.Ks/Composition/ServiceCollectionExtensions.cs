@@ -1,5 +1,7 @@
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
+using Platform.Security.Maskinporten.Authentication;
+using Platform.Security.Maskinporten.Ks.Authentication;
 
 namespace Platform.Security.Maskinporten.Ks.Composition;
 

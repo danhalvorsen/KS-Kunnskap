@@ -22,9 +22,6 @@
     <File Path="README.md" />
   </Folder>
   <Project Path="../dapr/platform/Libraries/Logging.Stavanger.Kommune/src/Company.Logging/Company.Logging.csproj" />
-  <Project Path="../dapr/platform/Libraries/Maskinporten.Application/Maskinporten.Application.csproj" />
-  <Project Path="../dapr/platform/Libraries/Maskinporten.Domain/Maskinporten.Domain.csproj" />
-  <Project Path="../dapr/platform/Libraries/Maskinporten.Tests/Maskinporten.Tests.csproj" />
   <Project Path="../dapr/platform/Libraries/Platform.Design.Pattern/Platform.Design.Pattern.csproj" />
   <Project Path="Libraries/Common/Security.Testing.Tests/Security.Testing.Tests.csproj" />
   <Project Path="Libraries/Common/Security.Testing/Security.Testing.csproj" />

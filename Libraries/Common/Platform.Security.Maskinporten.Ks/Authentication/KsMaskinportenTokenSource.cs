@@ -1,6 +1,9 @@
 using Ks.Fiks.Maskinporten.Client;
 using Microsoft.Extensions.Options;
 using Platform.Security.Maskinporten.Abstractions;
+using Platform.Security.Maskinporten.Authentication;
+using Platform.Security.Maskinporten.Configuration;
+using Platform.Security.Maskinporten.Ks.Composition;
 using System.Security.Cryptography.X509Certificates;
 
 namespace Platform.Security.Maskinporten.Ks.Authentication;

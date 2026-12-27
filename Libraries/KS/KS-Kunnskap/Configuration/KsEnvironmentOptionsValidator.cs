@@ -1,4 +1,5 @@
 using FluentValidation;
+using Platform.Security.KsFiks.Configuration;
 
 namespace KS_Kunnskap.Configuration;
 

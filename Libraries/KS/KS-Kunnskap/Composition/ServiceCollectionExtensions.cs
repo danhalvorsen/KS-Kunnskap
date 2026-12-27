@@ -7,7 +7,12 @@ using Microsoft.Extensions.DependencyInjection.Extensions;
 using Microsoft.Extensions.Options;
 using Platform.Configuration.Options;
 using Platform.DPH_ORG.Composition;
+using Platform.Integrations.KsKunnskap.Composition;
+using Platform.Integrations.KsKunnskap.OpenAPI;
+using Platform.Security.KsFiks.Composition;
 using Platform.Security.Maskinporten.Abstractions;
+using Platform.Security.Maskinporten.Composition;
+using Platform.Security.Maskinporten.Ks.Composition;
 
 namespace KS_Kunnskap.Composition;
 

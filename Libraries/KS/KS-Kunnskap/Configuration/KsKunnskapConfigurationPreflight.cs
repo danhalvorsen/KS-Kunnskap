@@ -1,6 +1,10 @@
 using KS_Kunnskap.Tasks;
 using Microsoft.Extensions.Configuration;
 using Platform.Configuration.Options;
+using Platform.Integrations.KsKunnskap.OpenAPI;
+using Platform.Security.KsFiks.Composition;
+using Platform.Security.KsFiks.Configuration;
+using Platform.Security.Maskinporten.Configuration;
 
 namespace KS_Kunnskap.Configuration;
 
